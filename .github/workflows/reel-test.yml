@@ -48,5 +48,5 @@ jobs:
         run: |
           git config user.name "JUST 3"
           git config user.email "teamvtc.teamvtc@gmail.com"
-          git add reels-test || true
+          [ -d reels-test ] && git add reels-test
           git diff --cached --quiet || (git commit -m "Reel test du $(TZ=Europe/Paris date +%F)" && git push)
