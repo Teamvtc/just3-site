@@ -1,0 +1,52 @@
+name: Reel test Instagram
+
+# Programme chaque matin le Reel test du jour (non-abonnés seulement) à 18 h, heure de Paris.
+# Plusieurs passages au cas où l'édition serait en retard ; un fichier reels-test/DATE.json évite les doublons.
+on:
+  schedule:
+    - cron: '50 6 * * *'
+    - cron: '10,30 7 * * *'
+    - cron: '30 8,10 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date AAAA-MM-JJ (vide = aujourd’hui)'
+        required: false
+      brouillon:
+        description: 'Essai en brouillon (rien ne part)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-test
+  cancel-in-progress: false
+
+jobs:
+  programmer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Teamvtc/just3
+          path: just3
+          sparse-checkout: editions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Programmer le Reel test
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          JUST3: just3
+          DATE: ${{ inputs.date }}
+          BROUILLON: ${{ inputs.brouillon && '1' || '0' }}
+        run: python3 reel_test.py
+      - name: Noter que c'est fait
+        run: |
+          git config user.name "JUST 3"
+          git config user.email "teamvtc.teamvtc@gmail.com"
+          git add reels-test || true
+          git diff --cached --quiet || (git commit -m "Reel test du $(TZ=Europe/Paris date +%F)" && git push)
