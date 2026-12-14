@@ -1,0 +1,58 @@
+name: Site just3.fr
+
+# Reconstruit le site à partir des éditions du dépôt Teamvtc/just3.
+# Les heures sont en UTC : 6 h 05 et 7 h 05 couvrent 8 h 05 à Paris en hiver comme en été ;
+# une édition n'apparaît jamais avant 8 h (site.py s'en charge).
+on:
+  schedule:
+    - cron: '5,25,45 6,7 * * *'
+    - cron: '5 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Teamvtc/just3
+          path: just3
+          sparse-checkout: |
+            editions
+            reels
+            moteur
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ffmpeg (affiche de la vidéo)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Construire le site
+        env:
+          JUST3: just3
+          SORTIE: _site
+        run: python3 site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

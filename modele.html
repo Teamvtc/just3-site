@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JUST 3 · L’actu en 3 infos par jour</title>
+<meta name="description" content="Chaque matin à 8&nbsp;h, les 3 infos à retenir&#8239;: une en France, une dans le monde, une qui fait du bien. Vérifiées, sourcées. Pas plus.">
+<meta name="theme-color" content="__HBG__">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JUST 3">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="JUST 3 · L’actu en 3 infos par jour">
+<meta property="og:description" content="Chaque matin à 8&nbsp;h, les 3 infos à retenir. Vérifiées, sourcées. Pas plus.">
+<meta property="og:url" content="https://just3.fr/">
+<meta property="og:image" content="https://just3.fr/img/couverture.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://just3.fr/">
+<link rel="icon" href="__FAVICON__">
+<link rel="preload" href="polices/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="polices/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="polices/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(polices/Anton-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(polices/Inter-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(polices/Inter-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(polices/Inter-Bold.woff) format("woff");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --bg:__HBG__;--ink:__HINK__;
+  --f0:__F0__;--c0:__C0__;--f1:__F1__;--c1:__C1__;--f2:__F2__;--c2:__C2__;
+  --muted:color-mix(in srgb,var(--ink) 62%,var(--bg));
+  --soft:color-mix(in srgb,var(--ink) 82%,var(--bg));
+  --line:color-mix(in srgb,var(--ink) 12%,transparent);
+  --card:#fff;
+  --display:Anton,Impact,"Arial Narrow",sans-serif;
+  --text:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1160px;--pad:clamp(20px,5vw,40px);--head:64px;
+  --shadow:0 1px 2px rgba(42,26,31,.06),0 16px 40px -18px rgba(42,26,31,.30);
+  --r-s:10px;--r-m:20px;--r-l:28px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--head) + 12px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+p{text-wrap:pretty;overflow-wrap:break-word}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+.btn-plein:focus-visible,.vignette:focus-visible{outline-color:var(--ink)}
+.info:focus,#suivre:focus{outline:none}
+#contenu:focus,#suivre-pied:focus{outline:none}
+.skip{position:absolute;left:12px;top:-64px;z-index:40;padding:10px 16px;border-radius:var(--r-s);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:.16em;font:400 28px/1 var(--display);letter-spacing:.01em;text-transform:uppercase;text-decoration:none}
+.anneau{display:grid;place-items:center;flex:none;width:1.2em;height:1.2em;border-radius:50%;background:conic-gradient(var(--f0) 0 120deg,var(--f1) 120deg 240deg,var(--f2) 240deg 360deg)}
+.anneau b{display:grid;place-items:center;width:62%;height:62%;border-radius:50%;background:var(--bg);font:400 .56em/1 var(--display)}
+
+/* En-tête */
+.tete{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.tete-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--head)}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 11px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;border-radius:2px;background:currentColor}
+.nav .btn{margin-left:12px}
+@media (max-width:719px){.nav .btn{display:none}.nav a{padding:0 8px;font-size:14px}.nav a[aria-current="page"]::after{left:8px;right:8px}.logo{font-size:25px}}
+@media (max-width:399px){:root{--pad:16px}.nav a{padding:0 6px;font-size:13px}.nav a[aria-current="page"]::after{left:6px;right:6px}.logo{font-size:23px}}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;font-size:15px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .18s var(--ease),background-color .18s var(--ease)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-plein{background:var(--ink);color:var(--bg)}
+.btn-ligne{background:transparent;color:var(--ink)}
+.btn-ligne:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.btn:hover{transform:translateY(-1px)}
+.btn-petit{min-height:40px;padding:0 18px;font-size:14px}
+
+/* Surtitres */
+.surtitre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:13px;font-weight:700;letter-spacing:.09em;line-height:1.4;text-transform:uppercase}
+.surtitre .pt{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.4}
+.meta{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+
+/* Une */
+.une{padding:clamp(28px,6vw,76px) 0 clamp(40px,6vw,84px)}
+.une-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:880px){.une-grid.avec-video{grid-template-columns:minmax(0,1fr) 300px;gap:72px}}
+.trio{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:.16em;font:400 clamp(46px,12.5vw,100px)/1 var(--display);text-transform:uppercase}
+.trio li{display:flex}
+.trio button{display:flex;align-items:center;gap:.22em;padding:0;border:0;background:none;color:var(--c);font:inherit;text-transform:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+.pastille{display:grid;place-items:center;flex:none;width:.84em;height:.84em;border-radius:50%;background:var(--f);color:var(--c)}
+.pastille svg{width:52%;height:52%}
+.mot{padding:.12em .17em .06em;background:linear-gradient(var(--f),var(--f)) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.trio .mot{transition:transform .2s ease}
+.trio button:hover .mot{transform:translateX(5px)}
+@media (prefers-reduced-motion:no-preference){
+  .anim .trio .mot{animation:surligne .6s cubic-bezier(.2,.7,.2,1) both}
+  .anim .trio li:nth-child(2) .mot{animation-delay:.12s}
+  .anim .trio li:nth-child(3) .mot{animation-delay:.24s}
+}
+@keyframes surligne{from{background-size:0 100%}to{background-size:100% 100%}}
+.chapo{margin:24px 0 0;max-width:34em;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.une-video{display:none;margin:0}
+.vignette{position:relative;display:block;padding:0;border:0;border-radius:var(--r-l);overflow:hidden;background:var(--f0);box-shadow:var(--shadow);cursor:pointer}
+.vignette img{width:300px;height:auto;aspect-ratio:9/16;object-fit:cover}
+.lecture{position:absolute;left:50%;bottom:26px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);transform:translateX(-50%);transition:transform .2s ease}
+.lecture svg{width:26px;height:26px;margin-left:3px}
+.vignette:hover .lecture{transform:translateX(-50%) scale(1.06)}
+.une-video figcaption{margin-top:14px;text-align:center;font-size:13px;font-weight:600;color:var(--muted)}
+@media (min-width:880px){.une-video{display:block}.btn-video{display:none}}
+.retour{margin-bottom:14px}
+.slogan-une{margin:0 0 20px;font:400 clamp(30px,6.4vw,44px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+
+/* Les 3 infos */
+.info{background:var(--f);color:var(--c);padding:clamp(48px,7vw,100px) 0}
+.info-grid{display:grid;gap:36px}
+@media (min-width:960px){.info-grid.solo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:start}}
+.fiche{padding:6px 24px;border-radius:var(--r-m);background:rgba(255,255,255,.55);font-size:15px;line-height:1.5}
+.fiche>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.fiche>div:first-child{border-top:0}
+.fiche .k{padding-top:2px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.fiche .signal{display:flex;align-items:center;min-height:50px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);font-weight:600;text-decoration:none}
+.fiche .signal:hover,.suivi a:hover{text-decoration:underline;text-underline-offset:3px}
+.suivi{margin:10px 0 0;font-size:14px;opacity:.85}
+.suivi a{font-weight:600;text-decoration:none}
+.corr{max-width:38em;margin:18px 0 0;padding:14px 18px;border-radius:var(--r-s);background:rgba(255,255,255,.55);font-size:15px;line-height:1.5}
+.corr b{font-weight:700}
+@media (min-width:960px){.info-grid.avec{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:start}}
+.info-kick{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.info-kick .pastille{width:44px;height:44px;background:rgba(255,255,255,.62)}
+.info-kick .num{font-variant-numeric:tabular-nums;opacity:.75}
+.geant{margin:22px 0 18px;font:400 clamp(56px,12.5vw,112px)/.9 var(--display);letter-spacing:.003em;text-transform:uppercase;white-space:nowrap}
+.lead{margin:0;max-width:32em;font-size:clamp(20px,2.1vw,24px);font-weight:600;line-height:1.36;letter-spacing:-.012em}
+.corps{margin:16px 0 0;max-width:38em;font-size:17px;line-height:1.65;opacity:.9}
+.sources{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;max-width:38em;margin:28px 0 0;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.sources b{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.creuser{padding:8px 26px;border-radius:var(--r-m);background:rgba(255,255,255,.55)}
+.creuser summary{display:flex;align-items:center;gap:12px;min-height:52px;list-style:none;cursor:pointer}
+.creuser summary::-webkit-details-marker{display:none}
+.cr-t{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cr-n{font-size:14px;font-weight:600;opacity:.8}
+.chev{width:20px;height:20px;margin-left:auto;transition:transform .2s ease}
+.creuser[open] .chev{transform:rotate(180deg)}
+.creuser ul{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.creuser li+li{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.creuser a{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:16px;row-gap:4px;padding:16px 0;text-decoration:none}
+.creuser .media{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.creuser .titre{font-size:17px;font-weight:600;line-height:1.38}
+.creuser .fl{grid-column:2;grid-row:1/span 3;align-self:center;width:20px;height:20px;transition:transform .15s ease}
+.creuser a:hover .titre{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.creuser a:hover .fl{transform:translate(2px,-2px)}
+.etiq{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.etiq span{padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+@media (max-width:599px){.creuser,.fiche{padding:4px 18px}}
+
+/* Sections */
+.section{padding:clamp(52px,7vw,100px) 0}
+.sec-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:24px}
+.titre-sec{margin:0;font:400 clamp(30px,4.4vw,46px)/1.02 var(--display);letter-spacing:.005em;text-transform:uppercase}
+.lien-fleche{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
+.lien-fleche:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Cartes d’édition */
+.cartes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:720px){.cartes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1000px){.cartes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.carte{display:flex;flex-direction:column;gap:16px;padding:18px 16px 20px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);text-decoration:none}
+.carte,.pager a{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.carte:hover,.pager a:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.carte-date{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;line-height:1.3}
+.carte-date .n{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.carte-mots{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:400 22px/1 var(--display);text-transform:uppercase}
+.carte-mots li{display:flex;align-items:center;gap:.26em;color:var(--c);white-space:nowrap}
+.carte-mots .pastille{width:.9em;height:.9em}
+@media (min-width:720px){.carte{padding:20px 20px 22px}.carte-mots{font-size:25px;gap:7px}}
+
+/* Pagination entre éditions */
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);text-decoration:none}
+.pager .suiv{grid-column:2;text-align:right}
+.pager small{font-size:13px;font-weight:600;color:var(--muted)}
+.pager strong{font-size:16px;font-weight:600}
+
+/* Pages */
+.page-tete{padding:clamp(32px,6vw,76px) 0 clamp(8px,2vw,20px)}
+.titre-page{margin:14px 0 0;font:400 clamp(46px,9vw,92px)/.95 var(--display);text-transform:uppercase}
+.titre-mois{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.titre-mois span{font-size:14px;font-weight:600;color:var(--muted)}
+.regles{list-style:none;margin:0;padding:0;display:grid;border-bottom:1px solid var(--line)}
+@media (min-width:720px){.regles{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}}
+.regles li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;padding:24px 0 28px;border-top:1px solid var(--line)}
+.rn{justify-self:start;align-self:start;font:400 40px/1 var(--display)}
+.rn-smile{padding:.06em .14em 0;background:var(--f2);color:var(--c2)}
+.regles h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:3px 0 8px;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.pts{display:inline-flex;gap:5px}
+.pts i{width:10px;height:10px;border-radius:50%}
+.regles p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.sous{margin:28px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.deux{display:grid;gap:40px}
+@media (min-width:960px){.deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
+.texte strong{color:var(--ink)}
+.texte p{margin:16px 0 0;max-width:36em;font-size:18px;line-height:1.65;color:var(--soft)}
+.groupes{display:grid;gap:22px;margin-top:20px}
+.groupes h3{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.groupes p{margin:0;font-size:16px;line-height:1.7;color:var(--soft)}
+.note,.texte .note{margin:22px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.mentions{display:grid;gap:26px;max-width:720px;margin:0}
+.mentions dt{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mentions dd{margin:6px 0 0;font-size:17px;line-height:1.6;color:var(--soft)}
+
+/* Suivre */
+.suivre{padding:0 0 clamp(56px,8vw,104px)}
+.suivre-box{display:grid;gap:26px;align-items:center;padding:clamp(28px,5vw,56px);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
+@media (min-width:820px){.suivre-box{grid-template-columns:auto minmax(0,1fr) auto;gap:36px}}
+.suivre-box .anneau{width:72px;height:72px;font-size:60px}
+.suivre-box .anneau b{background:var(--card)}
+.suivre-box p:not(.surtitre){margin:10px 0 0;max-width:30em;color:var(--muted)}
+.suivre-box .titre-sec{margin-top:10px}
+.suivre-btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Pied de page */
+.pied{padding:48px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.pied-grid{display:grid;gap:32px}
+@media (min-width:800px){.pied-grid{grid-template-columns:1.6fr 1fr 1fr}}
+.pied h2{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;text-decoration:none}
+.pied li a:hover{text-decoration:underline;text-underline-offset:4px}
+.pied .slogan{margin:14px 0 0;font-weight:700}
+.pied .desc{margin:6px 0 0;max-width:26em;font-size:15px;color:var(--muted)}
+.bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* Vidéo en plein écran (téléphone) */
+.dlg{padding:0;border:0;background:transparent;overflow:visible;max-width:none;max-height:none}
+.dlg::backdrop{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dlg video{width:min(88vw,400px,calc((100dvh - 120px) * 9 / 16));aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-l);background:var(--f0)}
+.fermer{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 0 12px auto;border:0;border-radius:50%;background:var(--card);box-shadow:var(--shadow);cursor:pointer}
+.dlg video{box-shadow:var(--shadow)}
+.fermer svg{width:20px;height:20px}
+
+/* Message bref */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.vu{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="tete">
+  <div class="wrap tete-in">
+    <a class="logo" href="#/" aria-label="JUST 3, accueil"><span aria-hidden="true">Just</span><span class="anneau" aria-hidden="true"><b>3</b></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#/" data-v="accueil">Aujourd’hui</a>
+      <a href="#/archives" data-v="archives">Archives</a>
+      <a href="#/methode" data-v="methode">La méthode</a>
+      <button class="btn btn-plein btn-petit" type="button" data-suivre>Suivre</button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+
+<section class="suivre" id="suivre" tabindex="-1" aria-labelledby="suivre-titre">
+  <div class="wrap">
+    <div class="suivre-box">
+      <span class="anneau" aria-hidden="true"><b>3</b></span>
+      <div>
+        <p class="surtitre">Chaque matin à 8&nbsp;h</p>
+        <h2 class="titre-sec" id="suivre-titre">Suivre JUST&nbsp;3</h2>
+        <p>Les 3 infos du jour sur Instagram et TikTok. Une minute pour être à jour.</p>
+      </div>
+      <div class="suivre-btns">
+        <a class="btn btn-plein" href="https://www.instagram.com/just3.actu/">Instagram</a>
+        <a class="btn btn-ligne" href="https://www.tiktok.com/@just3.actu">TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-grid">
+      <div>
+        <a class="logo" href="#/" aria-label="JUST 3, accueil"><span aria-hidden="true">Just</span><span class="anneau" aria-hidden="true"><b>3</b></span></a>
+        <p class="slogan">3 infos. Pas plus.</p>
+        <p class="desc">Le média d’actualité en format court&#8239;: 3 infos vérifiées chaque matin, sur Instagram, TikTok et just3.fr.</p>
+      </div>
+      <nav aria-labelledby="pied-site">
+        <h2 id="pied-site">Le site</h2>
+        <ul>
+          <li><a href="#/">Aujourd’hui</a></li>
+          <li><a href="#/archives">Archives</a></li>
+          <li><a href="#/methode">La méthode</a></li>
+          <li><a href="#/mentions">Mentions légales</a></li>
+          <li><a href="mailto:contact@just3.fr?subject=Signalement%20d%E2%80%99erreur">Signaler une erreur</a></li>
+        </ul>
+      </nav>
+      <div id="suivre-pied" tabindex="-1">
+        <h2>Suivre JUST&nbsp;3</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/just3.actu/">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@just3.actu">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bas">
+      <span>© 2026 JUST&nbsp;3 · just3.fr</span>
+      <span>Infos sélectionnées et rédigées avec l’IA, à partir des sources citées.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="dlg" id="dlg-video" aria-label="La vidéo du jour">
+  <button class="fermer" type="button" aria-label="Fermer la vidéo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const ED = __DATA__;
+  const VID = __VIDEO__;
+  const RUB = ['France', 'Monde', 'Le smile'];
+  const NB = ' ', NNB = ' ';
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const maj = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const sty = (k) => `--f:var(--f${k});--c:var(--c${k})`;
+  const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
+  const I_FLECHE = svg('<path d="M7 17L17 7M8 7h9v9"/>', ' class="fl"');
+  const I_PARTAGE = svg('<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>');
+  const I_CHEVRON = svg('<path d="M6 9l6 6 6-6"/>', ' class="chev"');
+  const I_LECTURE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+
+  /* Composants */
+  const surtitre = (e) => `<p class="surtitre"><time datetime="${e.d}">${esc(maj(e.dl))}</time></p><p class="meta">Édition n°${NB}${e.n}<span aria-hidden="true"> · </span><span class="sr">, </span>publiée à 8${NB}h</p>`;
+  const trio = (e) => `<ol class="trio">${e.infos.map((i, k) => `<li style="${sty(k)}"><button type="button" data-aller="info-${k}"><span class="pastille">${i.ic}</span><span class="mot">${esc(i.w)}</span><span class="sr">, ${RUB[k]}</span></button></li>`).join('')}</ol>`;
+  const lien = (l) => `<li><a href="${esc(l.u)}" rel="noopener"><span class="media">${esc(l.m)}</span><span class="titre">${esc(l.t)}</span>${(l.a || l.en) ? `<span class="etiq">${l.a ? '<span>Abonnés</span>' : ''}${l.en ? '<span>En anglais</span>' : ''}</span>` : ''}${I_FLECHE}</a></li>`;
+  const mail = (e, i) => `mailto:contact@just3.fr?subject=${encodeURIComponent(`Erreur, édition n° ${e.n}, ${i.w}`)}`;
+  const bande = (i, k, e) => {
+    const avec = i.l.length > 0;
+    const pub = `${maj(e.court)} à 8${NB}h`;
+    return `<article class="info" id="info-${k}" tabindex="-1" style="${sty(k)}" aria-labelledby="mot-${k}"><div class="wrap info-grid ${avec ? 'avec' : 'solo'}">
+<div class="info-main"><p class="info-kick"><span class="pastille">${i.ic}</span><span class="num">0${k + 1}</span><span>${RUB[k]}</span></p>
+<h2 class="geant" id="mot-${k}">${esc(i.w)}</h2><p class="lead">${esc(i.s)}</p>${i.det ? `<p class="corps">${esc(i.det)}</p>` : ''}
+${avec ? `<p class="sources"><b>Sources</b><span>${esc(i.src)}</span></p><p class="suivi">Publiée ${esc(pub.charAt(0).toLowerCase() + pub.slice(1))}<span aria-hidden="true"> · </span><a href="${mail(e, i)}">Signaler une erreur</a></p>${corr(i)}` : ''}</div>
+${avec ? '' : `<aside class="fiche" aria-label="Sources et suivi"><div><span class="k">Sources</span><span>${esc(i.src)}</span></div><div><span class="k">Publiée</span><span>${esc(pub)}</span></div><div><span class="k">Correction</span><span>${i.corr ? `${esc(i.corr.date)}${NNB}: ${esc(i.corr.texte)}` : 'Aucune'}</span></div><a class="signal" href="${mail(e, i)}">Signaler une erreur sur cette info <span aria-hidden="true">&nbsp;→</span></a></aside>`}${avec ? `<details class="creuser" data-creuser><summary><span class="cr-t">Pour creuser</span><span class="cr-n">${i.l.length}${NB}article${i.l.length > 1 ? 's' : ''}</span>${I_CHEVRON}</summary><ul>${i.l.map(lien).join('')}</ul></details>` : ''}</div></article>`;
+  };
+  const corr = (i) => i.corr ? `<p class="corr"><b>Correction du ${esc(i.corr.date)}${NNB}:</b> ${esc(i.corr.texte)}</p>` : '';
+  const carte = (e) => `<a class="carte" href="#/edition/${e.d}"><span class="carte-date"><span>${esc(maj(e.court))}</span><span class="n">n°${NB}${e.n}</span></span><ul class="carte-mots">${e.infos.map((i, k) => `<li style="${sty(k)}"><span class="pastille">${i.ic}</span><span class="mot">${esc(i.w)}</span></li>`).join('')}</ul></a>`;
+  const partage = (e) => `<button class="btn btn-ligne" type="button" data-partage="${e.d}">${I_PARTAGE}Partager</button>`;
+  const aVideo = (e) => VID && VID.d === e.d;
+
+  /* Vues */
+  function accueil() {
+    const e = ED[0];
+    return `<section class="une"><div class="wrap une-grid${aVideo(e) ? ' avec-video' : ''}"><div><p class="slogan-une">3 infos. Pas plus.</p>${surtitre(e)}<h1 class="sr">Les 3 infos du ${esc(e.dl)}</h1>${trio(e)}
+<p class="chapo">Une info en France, une dans le monde, une qui fait du bien. Vérifiées et sourcées.</p>
+<div class="actions">${aVideo(e) ? `<button class="btn btn-plein btn-video" type="button" data-video>${I_LECTURE}Voir la vidéo · ${VID.duree}${NB}s</button>` : ''}${partage(e)}</div></div>
+${aVideo(e) ? `<figure class="une-video"><button class="vignette" type="button" data-video aria-label="Lire la vidéo du jour, ${VID.duree} secondes"><img src="${VID.poster}" alt="" width="300" height="533"><span class="lecture" aria-hidden="true">${I_LECTURE}</span></button><figcaption>La vidéo du jour · ${VID.duree}${NB}secondes</figcaption></figure>` : ''}</div></section>
+${e.infos.map((i, k) => bande(i, k, e)).join('')}
+${ED.length > 1 ? `<section class="section" aria-labelledby="prec"><div class="wrap"><div class="sec-tete"><h2 class="titre-sec" id="prec">Éditions précédentes</h2><a class="lien-fleche" href="#/archives">Toutes les éditions <span aria-hidden="true">→</span></a></div><div class="cartes">${ED.slice(1, 5).map(carte).join('')}</div></div></section>` : ''}`;
+  }
+
+  function edition(d) {
+    const x = ED.findIndex((e) => e.d === d);
+    if (x <= 0) return null;
+    const e = ED[x], avant = ED[x + 1], apres = ED[x - 1];
+    return `<section class="une"><div class="wrap"><a class="lien-fleche retour" href="#/archives"><span aria-hidden="true">←</span> Archives</a>${surtitre(e)}<h1 class="sr">Les 3 infos du ${esc(e.dl)}</h1>${trio(e)}<div class="actions">${partage(e)}</div></div></section>
+${e.infos.map((i, k) => bande(i, k, e)).join('')}
+<section class="section"><div class="wrap"><nav class="pager" aria-label="Autres éditions">${avant ? `<a href="#/edition/${avant.d}"><small><span aria-hidden="true">←</span> Précédente</small><strong>${esc(maj(avant.court))}</strong></a>` : ''}${apres ? `<a class="suiv" href="${x === 1 ? '#/' : '#/edition/' + apres.d}"><small>${x === 1 ? 'Aujourd’hui' : 'Suivante'} <span aria-hidden="true">→</span></small><strong>${esc(maj(apres.court))}</strong></a>` : ''}</nav></div></section>`;
+  }
+
+  function archives() {
+    const mois = [];
+    ED.forEach((e) => { const m = mois.find((g) => g.m === e.mois); m ? m.e.push(e) : mois.push({ m: e.mois, e: [e] }); });
+    const premier = ED[ED.length - 1];
+    return `<section class="page-tete"><div class="wrap"><p class="surtitre">Archives</p><h1 class="titre-page">Toutes les éditions</h1>
+<p class="chapo">Depuis le ${esc(premier.dl.split(' ').slice(1).join(' '))}, chaque matin, les 3 infos à retenir.</p></div></section>
+${mois.map((g) => `<section class="section" style="padding-top:28px;padding-bottom:28px" aria-label="${esc(g.m)}"><div class="wrap"><h2 class="titre-mois">${esc(maj(g.m))} <span>${g.e.length}${NB}édition${g.e.length > 1 ? 's' : ''}</span></h2><div class="cartes">${g.e.map(carte).join('')}</div></div></section>`).join('')}
+<div style="height:clamp(28px,5vw,64px)"></div>`;
+  }
+
+  const PRINCIPES = [
+    ['3 infos, chaque matin', `Une en France, une dans le monde, une qui fait du bien. Publiées à 8${NB}h, elles couvrent les 24${NB}heures écoulées.`],
+    ['Deux sources au minimum', 'Chaque info est confirmée par au moins deux sources fiables, dont une indépendante des personnes concernées. Un chiffre n’est publié que si deux sources concordent.'],
+    ['Des faits, pas d’opinion', 'Ni étiquette politique ni commentaire. Les sources sont citées sous chaque info.'],
+    ['Le smile, une vraie bonne nouvelle', `Un progrès réel et mesurable${NNB}: une découverte, une réussite, une avancée. Jamais un drame présenté sous un angle positif.`],
+    ['Ce qui est écarté', 'Les rumeurs, les sondages, les faits divers qui nomment des personnes, et toute annonce qu’aucune source indépendante ne confirme.'],
+    ['Pour creuser', `3 infos ne disent pas tout. Pour chaque info, une sélection de lectures (médias de sensibilités différentes, institutions, acteurs concernés) permet d’aller plus loin. Les contenus payants et en anglais sont signalés.`],
+  ];
+  const SOURCES = [
+    ['Agences de presse', 'AFP, Reuters, AP'],
+    ['Médias français', 'Le Monde, Le Figaro, Libération, Les Échos, franceinfo, France 24, Le Parisien, Ouest-France, 20 Minutes, L’Opinion, La Croix, L’Humanité, Europe 1, RTL, BFMTV'],
+    ['Médias internationaux', 'BBC, The Guardian, The New York Times, Politico Europe, Al Jazeera, Le Temps, Le Soir'],
+    ['Sciences et institutions', 'Nature, Science, CNRS, Inserm, Institut Pasteur, ESA, NASA, OMS, Insee, Eurostat, Ciel & Espace, Sciences et Avenir'],
+  ];
+  function methode() {
+    return `<section class="page-tete"><div class="wrap"><p class="surtitre">La méthode</p><h1 class="titre-page">3 infos. Pas plus.</h1>
+<p class="chapo">Chaque matin, JUST${NB}3 retient les 3 informations qui comptent, les vérifie et les résume en quelques lignes. Voici les règles qui encadrent chaque édition.</p></div></section>
+<section class="section" style="padding-top:clamp(24px,4vw,40px)"><div class="wrap"><h2 class="sr">Les règles</h2><ol class="regles">${PRINCIPES.map((p, k) => `<li><span class="rn${k === 3 ? ' rn-smile' : ''}" aria-hidden="true">${k + 1}</span><div><h3>${p[0]}${k === 0 ? '<span class="pts" aria-hidden="true"><i style="background:var(--f0)"></i><i style="background:var(--f1)"></i><i style="background:var(--f2)"></i></span>' : ''}</h3><p>${p[1]}</p></div></li>`).join('')}</ol></div></section>
+<section class="section" style="padding-top:0"><div class="wrap deux">
+<div class="texte"><h2 class="titre-sec">La préparation</h2>
+<p>Chaque matin, près de quarante sources françaises, internationales et scientifiques sont passées en revue. Les sujets sont classés selon leur impact, leur couverture par des médias de bords différents, leur nouveauté et leur portée dans le temps.</p>
+<p>Les 3 sujets retenus font l’objet d’une seconde vérification croisée, chiffres compris, avant la publication de 8${NB}h.</p>
+<h3 class="sous">Qui publie JUST${NB}3</h3>
+<p>JUST${NB}3 est édité par Simon Faure, directeur de la publication, qui répond de chaque édition. La sélection, la vérification et la rédaction sont réalisées avec l’intelligence artificielle, sous sa responsabilité éditoriale et dans le cadre de ces règles.</p>
+<p><strong>Une erreur${NNB}?</strong> Écrire à <a href="mailto:contact@just3.fr">contact@just3.fr</a>. Chaque correction est signalée sous l’info concernée, avec sa date.</p>
+<p class="note">Méthode en vigueur depuis le 7${NB}décembre 2026.</p></div>
+<div><h2 class="titre-sec">Les sources</h2><div class="groupes">${SOURCES.map((g) => `<div><h3>${g[0]}</h3><p>${g[1].split(', ').map((m) => m.replace(/ /g, NB)).join(' · ')}</p></div>`).join('')}</div>
+<p class="note">Selon les sujets, d’autres sources complètent la vérification${NNB}: sources officielles, presse spécialisée, médias étrangers. Les sources de chaque info sont citées sous celle-ci.</p></div>
+</div></section>`;
+  }
+
+  function mentions() {
+    return `<section class="page-tete"><div class="wrap"><p class="surtitre">Informations légales</p><h1 class="titre-page">Mentions légales</h1></div></section>
+<section class="section" style="padding-top:clamp(24px,4vw,40px)"><div class="wrap"><dl class="mentions">
+<div><dt>Éditeur</dt><dd>Simon Faure. Site édité à titre non professionnel.</dd></div>
+<div><dt>Directeur de la publication</dt><dd>Simon Faure</dd></div>
+<div><dt>Contact</dt><dd><a href="mailto:contact@just3.fr">contact@just3.fr</a></dd></div>
+<div><dt>Hébergement</dt><dd>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone${NNB}: +1${NB}877${NB}448${NB}4820.</dd></div>
+<div><dt>Droit de réponse</dt><dd>Toute personne nommée ou désignée sur ce site peut exercer son droit de réponse dans les trois mois suivant la publication, en écrivant à <a href="mailto:contact@just3.fr">contact@just3.fr</a>.</dd></div>
+<div><dt>Contenus</dt><dd>Les textes et visuels de JUST${NB}3 sont protégés par le droit d’auteur. Les articles proposés dans «${NB}Pour creuser${NB}» appartiennent à leurs éditeurs. JUST${NB}3 n’est affilié à aucun des médias cités.</dd></div>
+<div><dt>Données personnelles</dt><dd>Ce site ne dépose aucun cookie, n’utilise aucun outil de mesure d’audience et ne collecte aucune donnée personnelle. L’hébergeur peut conserver des journaux techniques de connexion.</dd></div>
+<div><dt>Crédits</dt><dd>Icônes${NNB}: Tabler Icons (licence MIT). Polices${NNB}: Anton et Inter (SIL Open Font License).</dd></div>
+</dl></div></section>`;
+  }
+
+  function introuvable() {
+    return `<section class="page-tete"><div class="wrap"><p class="surtitre">Page introuvable</p><h1 class="titre-page">Cette édition n’existe pas</h1><p class="chapo">Elle a peut-être été déplacée. Toutes les éditions restent disponibles dans les archives.</p><div class="actions"><a class="btn btn-plein" href="#/archives">Voir les archives</a></div></div></section><div style="height:64px"></div>`;
+  }
+
+  /* Ajustement des mots géants : même taille pour tout un groupe, sans débordement */
+  function ajuste(els, min) {
+    if (!els.length) return;
+    els.forEach((el) => { el.style.fontSize = ''; });
+    let fs = parseFloat(getComputedStyle(els[0]).fontSize);
+    const deborde = () => els.some((el) => el.scrollWidth > el.clientWidth + 1);
+    els.forEach((el) => { el.style.whiteSpace = ''; });
+    while (deborde() && fs > min) { fs -= 1; els.forEach((el) => { el.style.fontSize = fs + 'px'; }); }
+    els.forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.overflowWrap = 'anywhere'; } });
+  }
+  function ajusteTout() {
+    ajuste([...main.querySelectorAll('.trio')], 28);
+    ajuste([...main.querySelectorAll('.geant')], 36);
+    main.querySelectorAll('.cartes').forEach((g) => ajuste([...g.querySelectorAll('.carte-mots')], 15));
+  }
+
+  /* Navigation */
+  const main = document.getElementById('contenu');
+  let premier = true, parClic = false, hashActuel = location.hash || '#/';
+  const positions = new Map();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function route() {
+    const h = location.hash;
+    if (h && !h.startsWith('#/') && !premier) return;
+    if (!premier) positions.set(hashActuel, window.scrollY);
+    const p = (h.startsWith('#/') ? h.slice(2) : '').split('/');
+    let v = 'accueil', html = null, titre = null;
+    if (p[0] === 'archives') { v = 'archives'; html = archives(); titre = 'Archives'; }
+    else if (p[0] === 'methode') { v = 'methode'; html = methode(); titre = 'La méthode'; }
+    else if (p[0] === 'mentions') { v = 'mentions'; html = mentions(); titre = 'Mentions légales'; }
+    else if (p[0] === 'edition' && p[1] && p[1] !== ED[0].d) {
+      v = 'archives'; html = edition(p[1]);
+      const e = ED.find((x) => x.d === p[1]);
+      titre = e ? `Édition du ${e.dl}` : 'Page introuvable';
+      if (!html) html = introuvable();
+    }
+    else if (p[0] && !(p[0] === 'edition' && p[1] === ED[0].d)) { v = ''; html = introuvable(); titre = 'Page introuvable'; }
+    if (!html) html = accueil();
+    main.innerHTML = html;
+    main.classList.toggle('anim', v === 'accueil' || p[0] === 'edition');
+    const avecSuivre = v === 'accueil' || (p[0] === 'edition' && ED.some((x) => x.d === p[1]));
+    document.getElementById('suivre').hidden = !avecSuivre;
+    main.style.paddingBottom = avecSuivre ? '' : 'clamp(48px,7vw,96px)';
+    document.title = titre ? `${titre} · JUST 3` : 'JUST 3 · L’actu en 3 infos par jour';
+    document.querySelectorAll('.nav a').forEach((a) => {
+      if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (matchMedia('(min-width: 960px)').matches) main.querySelectorAll('[data-creuser]').forEach((d) => { d.open = true; });
+    ajusteTout();
+    if (!premier) {
+      const y = parClic ? 0 : (positions.get(location.hash || '#/') || 0);
+      window.scrollTo(0, y);
+      main.focus({ preventScroll: true });
+    }
+    parClic = false;
+    premier = false;
+    hashActuel = location.hash || '#/';
+  }
+
+  /* Vidéo, partage, défilement */
+  const dlg = document.getElementById('dlg-video');
+  const dv = dlg.querySelector('video');
+  function ouvreVideo() {
+    if (!VID) return;
+    if (!dv.getAttribute('src')) { dv.src = VID.src; dv.poster = VID.poster; }
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    const lecture = dv.play();
+    if (lecture) lecture.catch(() => {});
+  }
+  dlg.querySelector('.fermer').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => dv.pause());
+
+  const toast = document.querySelector('.toast');
+  let tt;
+  function message(m) { toast.textContent = m; toast.classList.add('vu'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('vu'), 2400); }
+  async function partager(d) {
+    const e = ED.find((x) => x.d === d);
+    if (!e) return;
+    const url = location.href.split('#')[0] + (d === ED[0].d ? '#/' : '#/edition/' + d);
+    const donnees = { title: `JUST 3 · ${maj(e.dl)}`, text: `Les 3 infos du ${e.dl}${NNB}: ${e.infos.map((i) => i.w).join(', ')}.`, url };
+    try { if (navigator.share) { await navigator.share(donnees); return; } }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); message('Lien copié'); }
+    catch (err) { message('Copie impossible depuis cette page'); }
+  }
+  const defile = (el) => { if (!el) return; el.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' }); el.focus({ preventScroll: true }); };
+
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (t.closest('a[href^="#/"]')) parClic = true;
+    const aller = t.closest('[data-aller]');
+    if (aller) { defile(document.getElementById(aller.dataset.aller)); return; }
+    if (t.closest('[data-video]')) { ouvreVideo(); return; }
+    const p = t.closest('[data-partage]');
+    if (p) { partager(p.dataset.partage); return; }
+    if (t.closest('[data-suivre]')) { const b = document.getElementById('suivre'); defile(b.hidden ? document.getElementById('suivre-pied') : b); }
+  });
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ajusteTout, 150); });
+  addEventListener('hashchange', route);
+  route();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusteTout);
+})();
+</script>
+</body>
+</html>
