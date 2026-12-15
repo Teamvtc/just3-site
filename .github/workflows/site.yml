@@ -6,7 +6,7 @@ name: Site just3.fr
 on:
   schedule:
     - cron: '5,25,45 6,7 * * *'
-    - cron: '5 11 * * *'
+    - cron: '5 8-21 * * *'   # puis toutes les heures jusqu'au soir : une info ou un dessin changé après coup est repris
   workflow_dispatch:
   push:
     branches: [main]

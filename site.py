@@ -4,7 +4,7 @@ Lancé par GitHub Actions chaque matin après 8 h (voir .github/workflows/site.y
     JUST3=../just3 SORTIE=_site python3 site.py
 Une édition n'apparaît qu'à partir de 8 h (heure de Paris) le jour de sa publication.
 """
-import json, re, sys, glob, os, shutil, subprocess, datetime, urllib.parse
+import json, re, sys, glob, os, shutil, subprocess, datetime, hashlib, urllib.parse
 from zoneinfo import ZoneInfo
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -37,10 +37,53 @@ def srcs(t):
     return ', '.join(SIGLES.get(x.strip(), x.strip()) for x in t.split(','))
 
 
+def dessin(d, k):
+    """Dessin de l'info k (dessin-1.jpg à dessin-3.jpg, à partir du 16/12), contrôlé puis réencodé en deux tailles.
+    Un fichier absent, vide, abîmé ou au mauvais format renvoie None : la carte garde son affichage sans dessin.
+    Le nom contient une empreinte du fichier, pour qu'un dessin changé ne reste pas en cache."""
+    f = f'{R}/editions/{d}/dessin-{k + 1}.jpg'
+    try:
+        if not os.path.isfile(f) or os.path.getsize(f) < 2000:
+            return None
+        w, h = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                                        'stream=width,height', '-of', 'csv=p=0', f], capture_output=True, text=True,
+                                       timeout=30, check=True).stdout.split(',')[:2])
+        if abs(w / h - 15 / 4) > 0.04:
+            raise ValueError(f'{w}×{h} au lieu du rapport 15/4')
+        base = f'img/dessins/{d}-{k + 1}-{hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]}'
+        os.makedirs(f'{OUT}/img/dessins', exist_ok=True)
+        for larg, suf in ((1620, ''), (810, '-810')):
+            subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-err_detect', 'explode', '-y', '-i', f,
+                            '-vf', f'scale={larg}:-2', '-q:v', '3', f'{OUT}/{base}{suf}.jpg'],
+                           check=True, timeout=60, capture_output=True)
+        return {'g': base + '.jpg', 'p': base + '-810.jpg'}
+    except Exception as err:  # un dessin ne doit jamais faire échouer la construction du site
+        print(f'::warning::dessin {d} n°{k + 1} ignoré : {str(err)[:120]}')
+        return None
+
+
+def dessins(d):
+    """Les 3 dessins d'une édition, ou aucun : jamais une édition à moitié dessinée."""
+    dz = [dessin(d, k) for k in range(3)]
+    if all(dz):
+        return dz
+    if any(dz):
+        print(f'::warning::édition {d} : {sum(1 for x in dz if x)} dessin(s) valide(s) sur 3, affichée sans dessin')
+        for x in dz:
+            for c in (x or {}).values():
+                if os.path.exists(f'{OUT}/{c}'):
+                    os.remove(f'{OUT}/{c}')
+    return [None, None, None]
+
+
 def ico(n):
     return (f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg>')
 
+
+if os.path.isdir(OUT):
+    shutil.rmtree(OUT)
+os.makedirs(f'{OUT}/img')
 
 maintenant = datetime.datetime.now(ZoneInfo('Europe/Paris'))
 limite = maintenant.date().isoformat() if maintenant.hour >= 8 else (maintenant.date() - datetime.timedelta(days=1)).isoformat()
@@ -55,13 +98,14 @@ for f in sorted(glob.glob(f'{R}/editions/20*/actu.json')):
     lf = f'{R}/editions/{d}/liens.json'
     liens = json.load(open(lf, encoding='utf-8')) if os.path.exists(lf) else None
     mots = sum(len((i['s'] + ' ' + i.get('d', '')).split()) for i in e['infos'])
+    dz = dessins(d)
     court = f'{JOURS[dt.weekday()]} {dt.day}{NB}{MOIS[dt.month - 1]}'
     eds.append({
         'd': d, 'n': len(eds) + 1, 'court': court, 'dl': f'{court} {dt.year}',
         'mois': f'{MOIS[dt.month - 1]} {dt.year}', 'lec': max(1, round(mots / 220)),
         'infos': [{
             'w': ty(i['word']), 's': ty(i['s']), 'det': ty(i.get('d', '')), 'src': ty(srcs(i['src'])),
-            'ic': ico(i['ic']), 'corr': i.get('corr'),
+            'ic': ico(i['ic']), 'corr': i.get('corr'), 'dz': dz[k] if k < 3 else None,
             'l': [{'m': ty(l['media']), 't': ty(l['titre']), 'u': l['url'],
                    'a': bool(l.get('abonnes')), 'en': bool(l.get('anglais'))} for l in liens[k]]
             if liens and k < len(liens) else []
@@ -71,9 +115,6 @@ if not eds:
     sys.exit('aucune édition à publier')
 der = eds[0]['d']
 
-if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
-os.makedirs(f'{OUT}/img')
 shutil.copytree(os.path.join(ICI, 'polices'), f'{OUT}/polices')
 couv = f'{R}/editions/{der}/actu-instagram-1.jpg'
 if os.path.exists(couv):
@@ -109,4 +150,5 @@ assert '__' not in re.sub(r'<script>.*?</script>', '', page, flags=re.S), 'marqu
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(page)
 shutil.copy(f'{OUT}/index.html', f'{OUT}/404.html')
 open(f'{OUT}/CNAME', 'w').write('just3.fr\n')
-print(len(eds), 'éditions ; dernière', der, '; vidéo', video and video['duree'], 's')
+nd = sum(1 for e in eds for i in e['infos'] if i['dz'])
+print(len(eds), 'éditions ; dernière', der, '; vidéo', video and video['duree'], 's ;', nd, 'dessins')
