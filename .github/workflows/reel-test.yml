@@ -2,13 +2,13 @@ name: Reel test Instagram
 
 # Programme chaque matin le Reel test du jour (non-abonnés seulement) à 18 h, heure de Paris.
 # Plusieurs passages au cas où l'édition serait en retard ; un fichier reels-test/DATE.json évite les doublons.
-# EN PAUSE depuis le 15/12 : Instagram refuse les Reels test tant que le compte a moins de 200 abonnés.
-# Pour relancer à 200 abonnés : remettre le bloc schedule ci-dessous.
-#  schedule:
-#    - cron: '50 6 * * *'
-#    - cron: '10,30 7 * * *'
-#    - cron: '30 8,10 * * *'
+# Décision de Simon le 15/12 : tant que le compte a moins de 200 abonnés (Instagram refuse alors les Reels test),
+# on publie un Reel classique hors grille (TRIAL: 'non' plus bas). À 200 abonnés : passer TRIAL à 'oui'.
 on:
+  schedule:
+    - cron: '50 6 * * *'
+    - cron: '10,30 7 * * *'
+    - cron: '30 8,10 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -45,6 +45,7 @@ jobs:
           JUST3: just3
           DATE: ${{ inputs.date }}
           BROUILLON: ${{ inputs.brouillon && '1' || '0' }}
+          TRIAL: 'non'
         run: python3 reel_test.py
       - name: Noter que c'est fait
         run: |

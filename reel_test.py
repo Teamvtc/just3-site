@@ -17,6 +17,8 @@ if not cle:
     sys.exit('BUFFER_API_KEY manquante (secret GitHub du dépôt just3-site)')
 R = os.environ.get('JUST3', 'just3')
 brouillon = os.environ.get('BROUILLON') == '1'
+# TRIAL=oui : Reel test (non-abonnés seulement, 200 abonnés minimum) ; TRIAL=non : Reel classique hors grille
+essai = os.environ.get('TRIAL', 'oui').strip().lower() == 'oui'
 maintenant = datetime.datetime.now(PARIS)
 d = (os.environ.get('DATE') or '').strip() or maintenant.date().isoformat()
 marque = f'reels-test/{d}.json'
@@ -46,9 +48,10 @@ entree = {
     'mode': 'customScheduled', 'dueAt': depart.astimezone(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
     'saveToDraft': brouillon, 'aiAssisted': True,
     'assets': [{'video': {'url': video, 'metadata': {'thumbnailOffset': 2000}}}],
-    'metadata': {'instagram': {'type': 'reel', 'shouldShareToFeed': False, 'isAiGenerated': True,
-                               'trialReelGraduationStrategy': 'manual'}},
+    'metadata': {'instagram': {'type': 'reel', 'shouldShareToFeed': False, 'isAiGenerated': True}},
 }
+if essai:
+    entree['metadata']['instagram']['trialReelGraduationStrategy'] = 'manual'
 requete = '''mutation Programmer($input: CreatePostInput!) {
   createPost(input: $input) {
     __typename
@@ -72,9 +75,9 @@ if res.get('__typename') != 'PostActionSuccess':
 post = res['post']
 meta = post.get('metadata') or {}
 print(json.dumps(post, ensure_ascii=False))
-if meta.get('trialReelGraduationStrategy') != 'manual':
+if essai and meta.get('trialReelGraduationStrategy') != 'manual':
     sys.exit("ATTENTION : Buffer n'a pas gardé l'option Trial reel (manual). Supprimer ce post dans Buffer : " + post['id'])
 if not brouillon:
     os.makedirs('reels-test', exist_ok=True)
     json.dump({'date': d, 'post': post['id'], 'dueAt': post.get('dueAt')}, open(marque, 'w'), ensure_ascii=False)
-print('Reel test', 'en brouillon' if brouillon else 'programmé', 'pour', d, '18 h :', post['id'])
+print('Reel test' if essai else 'Reel classique (hors grille)', 'en brouillon' if brouillon else 'programmé', 'pour', d, '18 h :', post['id'])
