@@ -59,7 +59,7 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 .skip:focus{top:10px}
 
 /* Logo */
-.logo{display:inline-flex;align-items:center;gap:.16em;font:400 28px/1 var(--display);letter-spacing:.01em;text-transform:uppercase;text-decoration:none}
+.logo{display:inline-flex;align-items:center;min-height:44px;gap:.16em;font:400 28px/1 var(--display);letter-spacing:.01em;text-transform:uppercase;text-decoration:none}
 .anneau{display:grid;place-items:center;flex:none;width:1.2em;height:1.2em;border-radius:50%;background:conic-gradient(var(--f0) 0 120deg,var(--f1) 120deg 240deg,var(--f2) 240deg 360deg)}
 .anneau b{display:grid;place-items:center;width:62%;height:62%;border-radius:50%;background:var(--bg);font:400 .56em/1 var(--display)}
 
@@ -89,10 +89,16 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 .meta{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
 
 /* Une */
-.une{padding:clamp(28px,6vw,76px) 0 clamp(40px,6vw,84px)}
+.une{position:relative;padding:clamp(28px,6vw,76px) 0 clamp(40px,6vw,84px)}
+.une-accueil{display:flex;align-items:center;min-height:min(calc(100svh - var(--head)),900px);padding-bottom:96px}
+.une-accueil>.wrap{width:100%}
+.defiler{position:absolute;left:50%;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateX(-50%);padding:6px 14px;border:0;background:none;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.defiler svg{width:22px;height:22px}
+@media (prefers-reduced-motion:no-preference){.defiler svg{animation:rebond 1.8s ease-in-out infinite}}
+@keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 .une-grid{display:grid;gap:40px;align-items:center}
 @media (min-width:880px){.une-grid.avec-video{grid-template-columns:minmax(0,1fr) 300px;gap:72px}}
-.trio{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:.16em;font:400 clamp(46px,12.5vw,100px)/1 var(--display);text-transform:uppercase}
+.trio{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:.16em;font:400 clamp(46px,16vw,100px)/1 var(--display);text-transform:uppercase}
 .trio li{display:flex}
 .trio button{display:flex;align-items:center;gap:.22em;padding:0;border:0;background:none;color:var(--c);font:inherit;text-transform:inherit;text-align:left;white-space:nowrap;cursor:pointer}
 .pastille{display:grid;place-items:center;flex:none;width:.84em;height:.84em;border-radius:50%;background:var(--f);color:var(--c)}
@@ -120,36 +126,40 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 .slogan-une{margin:0 0 20px;font:400 clamp(30px,6.4vw,44px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
 
 /* Les 3 infos */
-.info{background:var(--f);color:var(--c);padding:clamp(48px,7vw,100px) 0}
-.info-grid{display:grid;gap:36px}
-@media (min-width:960px){.info-grid.solo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:start}}
-.fiche{padding:6px 24px;border-radius:var(--r-m);background:rgba(255,255,255,.55);font-size:15px;line-height:1.5}
-.fiche>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.fiche>div:first-child{border-top:0}
-.fiche .k{padding-top:2px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.fiche .signal{display:flex;align-items:center;min-height:50px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);font-weight:600;text-decoration:none}
-.fiche .signal:hover,.suivi a:hover{text-decoration:underline;text-underline-offset:3px}
-.suivi{margin:10px 0 0;font-size:14px;opacity:.85}
-.suivi a{font-weight:600;text-decoration:none}
+.infos{display:grid;gap:14px;padding:0 10px}
+@media (min-width:720px){.infos{gap:24px;padding:0 24px}}
+.info{width:100%;max-width:1240px;margin:0 auto;border-radius:var(--r-l);background:var(--f);color:var(--c);padding:clamp(30px,6vw,72px) 0 clamp(26px,5vw,64px);scroll-margin-top:calc(var(--head) + 10px)}
+.info>.wrap{padding:0 clamp(20px,5vw,56px)}
+.info-grid{display:grid;gap:24px;grid-template-areas:"main" "creuser" "pied"}
+.info-main{grid-area:main}.creuser{grid-area:creuser}.info-pied{grid-area:pied}
+@media (min-width:960px){.info-pied{margin-top:30px}}
+@media (max-width:719px){.infos{gap:20px}.info{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--head) - 20px)}}
+.info-grid.solo{grid-template-areas:"main" "pied"}
+@media (min-width:960px){.info-grid.solo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"main ." "pied .";column-gap:72px;row-gap:0}}
+.suivi a:hover{text-decoration:underline;text-underline-offset:3px}
+.suivi{margin:4px 0 0;font-size:14px;opacity:.85}
+.suivi a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 .corr{max-width:38em;margin:18px 0 0;padding:14px 18px;border-radius:var(--r-s);background:rgba(255,255,255,.55);font-size:15px;line-height:1.5}
 .corr b{font-weight:700}
-@media (min-width:960px){.info-grid.avec{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:start}}
+@media (min-width:960px){.info-grid.avec{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"main creuser" "pied creuser";column-gap:72px;row-gap:0;align-items:start}}
 .info-kick{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .info-kick .pastille{width:44px;height:44px;background:rgba(255,255,255,.62)}
 .info-kick .num{font-variant-numeric:tabular-nums;opacity:.75}
 .geant{margin:22px 0 18px;font:400 clamp(56px,12.5vw,112px)/.9 var(--display);letter-spacing:.003em;text-transform:uppercase;white-space:nowrap}
 .lead{margin:0;max-width:32em;font-size:clamp(20px,2.1vw,24px);font-weight:600;line-height:1.36;letter-spacing:-.012em}
 .corps{margin:16px 0 0;max-width:38em;font-size:17px;line-height:1.65;opacity:.9}
-.sources{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;max-width:38em;margin:28px 0 0;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
+.sources{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;max-width:38em;margin:0;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:15px}
 .sources b{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.creuser{padding:8px 26px;border-radius:var(--r-m);background:rgba(255,255,255,.55)}
-.creuser summary{display:flex;align-items:center;gap:12px;min-height:52px;list-style:none;cursor:pointer}
+.creuser summary{display:flex;align-items:center;gap:10px;min-height:58px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);list-style:none;cursor:pointer;box-shadow:0 10px 24px -14px rgba(42,26,31,.55);transition:transform .18s var(--ease)}
+.creuser summary:hover{transform:translateY(-1px)}
+.creuser summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cr-i{width:20px;height:20px;flex:none}
 .creuser summary::-webkit-details-marker{display:none}
-.cr-t{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.cr-n{font-size:14px;font-weight:600;opacity:.8}
+.cr-t{font-size:16px;font-weight:700}
+.cr-n{font-size:14px;font-weight:600;opacity:.75}
 .chev{width:20px;height:20px;margin-left:auto;transition:transform .2s ease}
 .creuser[open] .chev{transform:rotate(180deg)}
-.creuser ul{list-style:none;margin:0 0 6px;padding:0;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.creuser ul{list-style:none;margin:10px 0 0;padding:4px 22px;border-radius:var(--r-m);background:rgba(255,255,255,.6)}
 .creuser li+li{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
 .creuser a{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:16px;row-gap:4px;padding:16px 0;text-decoration:none}
 .creuser .media{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
@@ -159,7 +169,7 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 .creuser a:hover .fl{transform:translate(2px,-2px)}
 .etiq{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .etiq span{padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-@media (max-width:599px){.creuser,.fiche{padding:4px 18px}}
+@media (max-width:599px){.creuser ul{padding:4px 18px}}
 
 /* Sections */
 .section{padding:clamp(52px,7vw,100px) 0}
@@ -179,7 +189,8 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 .carte-date .n{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .carte-mots{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:400 22px/1 var(--display);text-transform:uppercase}
 .carte-mots li{display:flex;align-items:center;gap:.26em;color:var(--c);white-space:nowrap}
-.carte-mots .pastille{width:.9em;height:.9em}
+.carte-mots .pastille{width:1.05em;height:1.05em}
+.carte-mots .pastille svg{width:60%;height:60%}
 @media (min-width:720px){.carte{padding:20px 20px 22px}.carte-mots{font-size:25px;gap:7px}}
 
 /* Pagination entre éditions */
@@ -194,24 +205,8 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 .titre-page{margin:14px 0 0;font:400 clamp(46px,9vw,92px)/.95 var(--display);text-transform:uppercase}
 .titre-mois{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .titre-mois span{font-size:14px;font-weight:600;color:var(--muted)}
-.regles{list-style:none;margin:0;padding:0;display:grid;border-bottom:1px solid var(--line)}
-@media (min-width:720px){.regles{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}}
-.regles li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;padding:24px 0 28px;border-top:1px solid var(--line)}
-.rn{justify-self:start;align-self:start;font:400 40px/1 var(--display)}
-.rn-smile{padding:.06em .14em 0;background:var(--f2);color:var(--c2)}
-.regles h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:3px 0 8px;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.pts{display:inline-flex;gap:5px}
-.pts i{width:10px;height:10px;border-radius:50%}
-.regles p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
-.sous{margin:28px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em}
-.deux{display:grid;gap:40px}
-@media (min-width:960px){.deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
 .texte strong{color:var(--ink)}
-.texte p{margin:16px 0 0;max-width:36em;font-size:18px;line-height:1.65;color:var(--soft)}
-.groupes{display:grid;gap:22px;margin-top:20px}
-.groupes h3{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.groupes p{margin:0;font-size:16px;line-height:1.7;color:var(--soft)}
-.note,.texte .note{margin:22px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.texte p{margin:16px 0 0;max-width:36em;font-size:17px;line-height:1.65;color:var(--soft)}
 .mentions{display:grid;gap:26px;max-width:720px;margin:0}
 .mentions dt{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .mentions dd{margin:6px 0 0;font-size:17px;line-height:1.6;color:var(--soft)}
@@ -232,7 +227,7 @@ p{text-wrap:pretty;overflow-wrap:break-word}
 @media (min-width:800px){.pied-grid{grid-template-columns:1.6fr 1fr 1fr}}
 .pied h2{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .pied ul{list-style:none;margin:0;padding:0}
-.pied li a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;text-decoration:none}
+.pied li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 .pied li a:hover{text-decoration:underline;text-underline-offset:4px}
 .pied .slogan{margin:14px 0 0;font-weight:700}
 .pied .desc{margin:6px 0 0;max-width:26em;font-size:15px;color:var(--muted)}
@@ -262,7 +257,7 @@ p{text-wrap:pretty;overflow-wrap:break-word}
     <nav class="nav" aria-label="Navigation principale">
       <a href="#/" data-v="accueil">Aujourd’hui</a>
       <a href="#/archives" data-v="archives">Archives</a>
-      <a href="#/methode" data-v="methode">La méthode</a>
+      <a href="#/a-propos" data-v="apropos">À propos</a>
       <button class="btn btn-plein btn-petit" type="button" data-suivre>Suivre</button>
     </nav>
   </div>
@@ -300,7 +295,7 @@ p{text-wrap:pretty;overflow-wrap:break-word}
         <ul>
           <li><a href="#/">Aujourd’hui</a></li>
           <li><a href="#/archives">Archives</a></li>
-          <li><a href="#/methode">La méthode</a></li>
+          <li><a href="#/a-propos">À propos</a></li>
           <li><a href="#/mentions">Mentions légales</a></li>
           <li><a href="mailto:contact@just3.fr?subject=Signalement%20d%E2%80%99erreur">Signaler une erreur</a></li>
         </ul>
@@ -345,18 +340,18 @@ p{text-wrap:pretty;overflow-wrap:break-word}
   const I_LECTURE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
 
   /* Composants */
-  const surtitre = (e) => `<p class="surtitre"><time datetime="${e.d}">${esc(maj(e.dl))}</time></p><p class="meta">Édition n°${NB}${e.n}<span aria-hidden="true"> · </span><span class="sr">, </span>publiée à 8${NB}h</p>`;
+  const surtitre = (e) => `<p class="surtitre"><time datetime="${e.d}">${esc(maj(e.dl))}</time></p><p class="meta">Édition n°${NB}${e.n}</p>`;
   const trio = (e) => `<ol class="trio">${e.infos.map((i, k) => `<li style="${sty(k)}"><button type="button" data-aller="info-${k}"><span class="pastille">${i.ic}</span><span class="mot">${esc(i.w)}</span><span class="sr">, ${RUB[k]}</span></button></li>`).join('')}</ol>`;
-  const lien = (l) => `<li><a href="${esc(l.u)}" rel="noopener"><span class="media">${esc(l.m)}</span><span class="titre">${esc(l.t)}</span>${(l.a || l.en) ? `<span class="etiq">${l.a ? '<span>Abonnés</span>' : ''}${l.en ? '<span>En anglais</span>' : ''}</span>` : ''}${I_FLECHE}</a></li>`;
+  const lien = (l) => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener"><span class="sr">(nouvel onglet) </span><span class="media">${esc(l.m)}</span><span class="titre">${esc(l.t)}</span>${(l.a || l.en) ? `<span class="etiq">${l.a ? '<span>Abonnés</span>' : ''}${l.en ? '<span>En anglais</span>' : ''}</span>` : ''}${I_FLECHE}</a></li>`;
   const mail = (e, i) => `mailto:contact@just3.fr?subject=${encodeURIComponent(`Erreur, édition n° ${e.n}, ${i.w}`)}`;
+  const I_LIVRE = svg('<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/>', ' class="cr-i"');
   const bande = (i, k, e) => {
     const avec = i.l.length > 0;
-    const pub = `${maj(e.court)} à 8${NB}h`;
     return `<article class="info" id="info-${k}" tabindex="-1" style="${sty(k)}" aria-labelledby="mot-${k}"><div class="wrap info-grid ${avec ? 'avec' : 'solo'}">
-<div class="info-main"><p class="info-kick"><span class="pastille">${i.ic}</span><span class="num">0${k + 1}</span><span>${RUB[k]}</span></p>
-<h2 class="geant" id="mot-${k}">${esc(i.w)}</h2><p class="lead">${esc(i.s)}</p>${i.det ? `<p class="corps">${esc(i.det)}</p>` : ''}
-${avec ? `<p class="sources"><b>Sources</b><span>${esc(i.src)}</span></p><p class="suivi">Publiée ${esc(pub.charAt(0).toLowerCase() + pub.slice(1))}<span aria-hidden="true"> · </span><a href="${mail(e, i)}">Signaler une erreur</a></p>${corr(i)}` : ''}</div>
-${avec ? '' : `<aside class="fiche" aria-label="Sources et suivi"><div><span class="k">Sources</span><span>${esc(i.src)}</span></div><div><span class="k">Publiée</span><span>${esc(pub)}</span></div><div><span class="k">Correction</span><span>${i.corr ? `${esc(i.corr.date)}${NNB}: ${esc(i.corr.texte)}` : 'Aucune'}</span></div><a class="signal" href="${mail(e, i)}">Signaler une erreur sur cette info <span aria-hidden="true">&nbsp;→</span></a></aside>`}${avec ? `<details class="creuser" data-creuser><summary><span class="cr-t">Pour creuser</span><span class="cr-n">${i.l.length}${NB}article${i.l.length > 1 ? 's' : ''}</span>${I_CHEVRON}</summary><ul>${i.l.map(lien).join('')}</ul></details>` : ''}</div></article>`;
+<div class="info-main"><p class="info-kick"><span class="pastille">${i.ic}</span><span class="num">${k + 1}/3</span><span>${RUB[k]}</span></p>
+<h2 class="geant" id="mot-${k}">${esc(i.w)}</h2><p class="lead">${esc(i.s)}</p>${i.det ? `<p class="corps">${esc(i.det)}</p>` : ''}</div>
+${avec ? `<details class="creuser" data-creuser><summary>${I_LIVRE}<span class="cr-t">Pour creuser</span><span class="cr-n">${i.l.length}${NB}article${i.l.length > 1 ? 's' : ''}</span>${I_CHEVRON}</summary><ul>${i.l.map(lien).join('')}</ul></details>` : ''}
+<div class="info-pied"><p class="sources"><b>Sources</b><span>${esc(i.src)}</span></p><p class="suivi"><a href="${mail(e, i)}">Signaler une erreur</a></p>${corr(i)}</div></div></article>`;
   };
   const corr = (i) => i.corr ? `<p class="corr"><b>Correction du ${esc(i.corr.date)}${NNB}:</b> ${esc(i.corr.texte)}</p>` : '';
   const carte = (e) => `<a class="carte" href="#/edition/${e.d}"><span class="carte-date"><span>${esc(maj(e.court))}</span><span class="n">n°${NB}${e.n}</span></span><ul class="carte-mots">${e.infos.map((i, k) => `<li style="${sty(k)}"><span class="pastille">${i.ic}</span><span class="mot">${esc(i.w)}</span></li>`).join('')}</ul></a>`;
@@ -366,11 +361,11 @@ ${avec ? '' : `<aside class="fiche" aria-label="Sources et suivi"><div><span cla
   /* Vues */
   function accueil() {
     const e = ED[0];
-    return `<section class="une"><div class="wrap une-grid${aVideo(e) ? ' avec-video' : ''}"><div><p class="slogan-une">3 infos. Pas plus.</p>${surtitre(e)}<h1 class="sr">Les 3 infos du ${esc(e.dl)}</h1>${trio(e)}
-<p class="chapo">Une info en France, une dans le monde, une qui fait du bien. Vérifiées et sourcées.</p>
+    return `<section class="une une-accueil"><div class="wrap une-grid${aVideo(e) ? ' avec-video' : ''}"><div><p class="slogan-une">3 infos. Pas plus.</p>${surtitre(e)}<h1 class="sr">Les 3 infos du ${esc(e.dl)}</h1>${trio(e)}
+<p class="chapo">Une info en France, une dans le monde, une qui fait du bien.</p>
 <div class="actions">${aVideo(e) ? `<button class="btn btn-plein btn-video" type="button" data-video>${I_LECTURE}Voir la vidéo · ${VID.duree}${NB}s</button>` : ''}${partage(e)}</div></div>
-${aVideo(e) ? `<figure class="une-video"><button class="vignette" type="button" data-video aria-label="Lire la vidéo du jour, ${VID.duree} secondes"><img src="${VID.poster}" alt="" width="300" height="533"><span class="lecture" aria-hidden="true">${I_LECTURE}</span></button><figcaption>La vidéo du jour · ${VID.duree}${NB}secondes</figcaption></figure>` : ''}</div></section>
-${e.infos.map((i, k) => bande(i, k, e)).join('')}
+${aVideo(e) ? `<figure class="une-video"><button class="vignette" type="button" data-video aria-label="Lire la vidéo du jour, ${VID.duree} secondes"><img src="${VID.poster}" alt="" width="300" height="533"><span class="lecture" aria-hidden="true">${I_LECTURE}</span></button><figcaption>La vidéo du jour · ${VID.duree}${NB}secondes</figcaption></figure>` : ''}</div><button class="defiler" type="button" data-aller="info-0">Les 3 infos${svg('<path d="M6 9l6 6 6-6"/>')}</button></section>
+<div class="infos">${e.infos.map((i, k) => bande(i, k, e)).join('')}</div>
 ${ED.length > 1 ? `<section class="section" aria-labelledby="prec"><div class="wrap"><div class="sec-tete"><h2 class="titre-sec" id="prec">Éditions précédentes</h2><a class="lien-fleche" href="#/archives">Toutes les éditions <span aria-hidden="true">→</span></a></div><div class="cartes">${ED.slice(1, 5).map(carte).join('')}</div></div></section>` : ''}`;
   }
 
@@ -379,7 +374,7 @@ ${ED.length > 1 ? `<section class="section" aria-labelledby="prec"><div class="w
     if (x <= 0) return null;
     const e = ED[x], avant = ED[x + 1], apres = ED[x - 1];
     return `<section class="une"><div class="wrap"><a class="lien-fleche retour" href="#/archives"><span aria-hidden="true">←</span> Archives</a>${surtitre(e)}<h1 class="sr">Les 3 infos du ${esc(e.dl)}</h1>${trio(e)}<div class="actions">${partage(e)}</div></div></section>
-${e.infos.map((i, k) => bande(i, k, e)).join('')}
+<div class="infos">${e.infos.map((i, k) => bande(i, k, e)).join('')}</div>
 <section class="section"><div class="wrap"><nav class="pager" aria-label="Autres éditions">${avant ? `<a href="#/edition/${avant.d}"><small><span aria-hidden="true">←</span> Précédente</small><strong>${esc(maj(avant.court))}</strong></a>` : ''}${apres ? `<a class="suiv" href="${x === 1 ? '#/' : '#/edition/' + apres.d}"><small>${x === 1 ? 'Aujourd’hui' : 'Suivante'} <span aria-hidden="true">→</span></small><strong>${esc(maj(apres.court))}</strong></a>` : ''}</nav></div></section>`;
   }
 
@@ -393,34 +388,13 @@ ${mois.map((g) => `<section class="section" style="padding-top:28px;padding-bott
 <div style="height:clamp(28px,5vw,64px)"></div>`;
   }
 
-  const PRINCIPES = [
-    ['3 infos, chaque matin', `Une en France, une dans le monde, une qui fait du bien. Publiées à 8${NB}h, elles couvrent les 24${NB}heures écoulées.`],
-    ['Deux sources au minimum', 'Chaque info est confirmée par au moins deux sources fiables, dont une indépendante des personnes concernées. Un chiffre n’est publié que si deux sources concordent.'],
-    ['Des faits, pas d’opinion', 'Ni étiquette politique ni commentaire. Les sources sont citées sous chaque info.'],
-    ['Le smile, une vraie bonne nouvelle', `Un progrès réel et mesurable${NNB}: une découverte, une réussite, une avancée. Jamais un drame présenté sous un angle positif.`],
-    ['Ce qui est écarté', 'Les rumeurs, les sondages, les faits divers qui nomment des personnes, et toute annonce qu’aucune source indépendante ne confirme.'],
-    ['Pour creuser', `3 infos ne disent pas tout. Pour chaque info, une sélection de lectures (médias de sensibilités différentes, institutions, acteurs concernés) permet d’aller plus loin. Les contenus payants et en anglais sont signalés.`],
-  ];
-  const SOURCES = [
-    ['Agences de presse', 'AFP, Reuters, AP'],
-    ['Médias français', 'Le Monde, Le Figaro, Libération, Les Échos, franceinfo, France 24, Le Parisien, Ouest-France, 20 Minutes, L’Opinion, La Croix, L’Humanité, Europe 1, RTL, BFMTV'],
-    ['Médias internationaux', 'BBC, The Guardian, The New York Times, Politico Europe, Al Jazeera, Le Temps, Le Soir'],
-    ['Sciences et institutions', 'Nature, Science, CNRS, Inserm, Institut Pasteur, ESA, NASA, OMS, Insee, Eurostat, Ciel & Espace, Sciences et Avenir'],
-  ];
-  function methode() {
-    return `<section class="page-tete"><div class="wrap"><p class="surtitre">La méthode</p><h1 class="titre-page">3 infos. Pas plus.</h1>
-<p class="chapo">Chaque matin, JUST${NB}3 retient les 3 informations qui comptent, les vérifie et les résume en quelques lignes. Voici les règles qui encadrent chaque édition.</p></div></section>
-<section class="section" style="padding-top:clamp(24px,4vw,40px)"><div class="wrap"><h2 class="sr">Les règles</h2><ol class="regles">${PRINCIPES.map((p, k) => `<li><span class="rn${k === 3 ? ' rn-smile' : ''}" aria-hidden="true">${k + 1}</span><div><h3>${p[0]}${k === 0 ? '<span class="pts" aria-hidden="true"><i style="background:var(--f0)"></i><i style="background:var(--f1)"></i><i style="background:var(--f2)"></i></span>' : ''}</h3><p>${p[1]}</p></div></li>`).join('')}</ol></div></section>
-<section class="section" style="padding-top:0"><div class="wrap deux">
-<div class="texte"><h2 class="titre-sec">La préparation</h2>
-<p>Chaque matin, près de quarante sources françaises, internationales et scientifiques sont passées en revue. Les sujets sont classés selon leur impact, leur couverture par des médias de bords différents, leur nouveauté et leur portée dans le temps.</p>
-<p>Les 3 sujets retenus font l’objet d’une seconde vérification croisée, chiffres compris, avant la publication de 8${NB}h.</p>
-<h3 class="sous">Qui publie JUST${NB}3</h3>
-<p>JUST${NB}3 est édité par Simon Faure, directeur de la publication, qui répond de chaque édition. La sélection, la vérification et la rédaction sont réalisées avec l’intelligence artificielle, sous sa responsabilité éditoriale et dans le cadre de ces règles.</p>
-<p><strong>Une erreur${NNB}?</strong> Écrire à <a href="mailto:contact@just3.fr">contact@just3.fr</a>. Chaque correction est signalée sous l’info concernée, avec sa date.</p>
-<p class="note">Méthode en vigueur depuis le 7${NB}décembre 2026.</p></div>
-<div><h2 class="titre-sec">Les sources</h2><div class="groupes">${SOURCES.map((g) => `<div><h3>${g[0]}</h3><p>${g[1].split(', ').map((m) => m.replace(/ /g, NB)).join(' · ')}</p></div>`).join('')}</div>
-<p class="note">Selon les sujets, d’autres sources complètent la vérification${NNB}: sources officielles, presse spécialisée, médias étrangers. Les sources de chaque info sont citées sous celle-ci.</p></div>
+  function apropos() {
+    return `<section class="page-tete"><div class="wrap"><p class="surtitre">À propos</p><h1 class="titre-page">3 infos. Pas plus.</h1>
+<p class="chapo">Chaque matin, JUST${NB}3 résume l’actualité en 3 infos${NNB}: une en France, une dans le monde, une qui fait du bien. Chacune est sourcée et accompagnée d’articles pour aller plus loin.</p></div></section>
+<section class="section" style="padding-top:clamp(12px,3vw,28px)"><div class="wrap texte">
+<p>JUST${NB}3 est édité par Simon Faure.</p>
+<p>Une erreur${NNB}? Écrire à <a href="mailto:contact@just3.fr">contact@just3.fr</a>. Chaque correction est signalée sous l’info concernée.</p>
+<div class="actions" style="margin-top:32px"><a class="btn btn-plein" href="https://www.instagram.com/just3.actu/">Instagram</a><a class="btn btn-ligne" href="https://www.tiktok.com/@just3.actu">TikTok</a></div>
 </div></section>`;
   }
 
@@ -429,6 +403,7 @@ ${mois.map((g) => `<section class="section" style="padding-top:28px;padding-bott
 <section class="section" style="padding-top:clamp(24px,4vw,40px)"><div class="wrap"><dl class="mentions">
 <div><dt>Éditeur</dt><dd>Simon Faure. Site édité à titre non professionnel.</dd></div>
 <div><dt>Directeur de la publication</dt><dd>Simon Faure</dd></div>
+<div><dt>Rédaction</dt><dd>Les infos sont sélectionnées et rédigées avec l’aide de l’intelligence artificielle, à partir des sources citées, sous la responsabilité éditoriale du directeur de la publication.</dd></div>
 <div><dt>Contact</dt><dd><a href="mailto:contact@just3.fr">contact@just3.fr</a></dd></div>
 <div><dt>Hébergement</dt><dd>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone${NNB}: +1${NB}877${NB}448${NB}4820.</dd></div>
 <div><dt>Droit de réponse</dt><dd>Toute personne nommée ou désignée sur ce site peut exercer son droit de réponse dans les trois mois suivant la publication, en écrivant à <a href="mailto:contact@just3.fr">contact@just3.fr</a>.</dd></div>
@@ -470,7 +445,7 @@ ${mois.map((g) => `<section class="section" style="padding-top:28px;padding-bott
     const p = (h.startsWith('#/') ? h.slice(2) : '').split('/');
     let v = 'accueil', html = null, titre = null;
     if (p[0] === 'archives') { v = 'archives'; html = archives(); titre = 'Archives'; }
-    else if (p[0] === 'methode') { v = 'methode'; html = methode(); titre = 'La méthode'; }
+    else if (p[0] === 'a-propos' || p[0] === 'methode') { v = 'apropos'; html = apropos(); titre = 'À propos'; }
     else if (p[0] === 'mentions') { v = 'mentions'; html = mentions(); titre = 'Mentions légales'; }
     else if (p[0] === 'edition' && p[1] && p[1] !== ED[0].d) {
       v = 'archives'; html = edition(p[1]);
