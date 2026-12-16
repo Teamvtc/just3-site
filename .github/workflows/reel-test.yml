@@ -4,11 +4,13 @@ name: Reel test Instagram
 # Plusieurs passages au cas où l'édition serait en retard ; un fichier reels-test/DATE.json évite les doublons.
 # Décision de Simon le 15/12 : tant que le compte a moins de 200 abonnés (Instagram refuse alors les Reels test),
 # on publie un Reel classique hors grille (TRIAL: 'non' plus bas). À 200 abonnés : passer TRIAL à 'oui'.
+# En pause depuis le 16/12/2026 au soir : les 3 vidéos du soir sont programmées par la tâche du matin
+# (dépôt just3, VIDEOS.md). À reprendre à 200 abonnés, en adaptant reel_test.py aux 3 vidéos.
 on:
-  schedule:
-    - cron: '50 6 * * *'
-    - cron: '10,30 7 * * *'
-    - cron: '30 8,10 * * *'
+  # schedule:
+  #   - cron: '50 6 * * *'
+  #   - cron: '10,30 7 * * *'
+  #   - cron: '30 8,10 * * *'
   workflow_dispatch:
     inputs:
       date:
